@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard ANRAC &mdash; Villages de Retour en Casamance</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/3.0.3/plotly.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f2f5; color: #1a2332; font-size: 14px; }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #1a2e4a;
+      color: #fff;
+      padding: 16px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { font-size: 20px; font-weight: 700; }
+    header p  { font-size: 12px; color: #94aec8; margin-top: 3px; }
+    .header-badges { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .badge-info {
+      background: #e8721c;
+      color: #fff;
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .badge-anrac {
+      background: #1a7fa8;
+      color: #fff;
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .badge-pdf {
+      background: #d63031;
+      color: #fff;
+      border-radius: 20px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+    }
+
+    /* ===== MAIN ===== */
+    main { padding: 22px 28px; max-width: 1400px; margin: 0 auto; }
+
+    /* ===== RESUME EXECUTIF ===== */
+    .resume-card {
+      background: #fff;
+      border-radius: 10px;
+      border-left: 5px solid #1a7fa8;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .resume-header {
+      background: #1a7fa8;
+      color: #fff;
+      padding: 11px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .resume-header button {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      border-radius: 5px;
+      padding: 4px 12px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    .resume-body {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 0;
+    }
+    .resume-text { padding: 18px 20px; line-height: 1.7; color: #2d3748; font-size: 13.5px; }
+    .resume-text b { color: #1a2332; }
+    .resume-kpis {
+      background: #f7f9fc;
+      border-left: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .rk {
+      padding: 14px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      text-align: center;
+    }
+    .rk:nth-child(2n) { border-right: none; }
+    .rk .val { font-size: 22px; font-weight: 800; color: #1a2332; }
+    .rk .lbl { font-size: 11px; color: #718096; margin-top: 2px; }
+
+    /* ===== KPI CARDS ===== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+      border-top: 4px solid #ccc;
+      transition: transform 0.2s;
+    }
+    .kpi-card:hover { transform: translateY(-3px); }
+    .kpi-card .icon { font-size: 26px; margin-bottom: 8px; }
+    .kpi-card .val  { font-size: 26px; font-weight: 800; }
+    .kpi-card .lbl  { font-size: 11px; color: #718096; margin-top: 4px; }
+    .kpi-blue   { border-top-color: #3182ce; } .kpi-blue .val   { color: #2b6cb0; }
+    .kpi-teal   { border-top-color: #0694a2; } .kpi-teal .val   { color: #0694a2; }
+    .kpi-green  { border-top-color: #38a169; } .kpi-green .val  { color: #276749; }
+    .kpi-orange { border-top-color: #e8721c; } .kpi-orange .val { color: #c05621; }
+    .kpi-purple { border-top-color: #805ad5; } .kpi-purple .val { color: #553c9a; }
+    .kpi-red    { border-top-color: #e53e3e; } .kpi-red .val    { color: #c53030; }
+
+    /* ===== TABS ===== */
+    .tabs-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #4a5568;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { background: #edf2f7; }
+    .tab-btn.active {
+      background: #1a2e4a;
+      color: #fff;
+      border-color: #1a2e4a;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #1a2332;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+
+    /* ===== TABLE ===== */
+    .table-wrap { overflow-x: auto; max-height: 340px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    thead th {
+      background: #f7f9fc;
+      padding: 9px 12px;
+      text-align: left;
+      font-weight: 600;
+      color: #4a5568;
+      border-bottom: 2px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    tbody tr { border-bottom: 1px solid #f0f2f5; }
+    tbody tr:hover { background: #f7f9fc; }
+    tbody td { padding: 8px 12px; color: #2d3748; }
+
+    /* ===== MAP ===== */
+    #map-container { height: 520px; border-radius: 8px; overflow: hidden; }
+    #map-tab-container { height: 600px; border-radius: 8px; overflow: hidden; }
+
+    /* ===== FILTERS ===== */
+    .filters { display: flex; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .filters input, .filters select {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      outline: none;
+      background: #f7f9fc;
+    }
+    .filters input { flex: 1; min-width: 200px; }
+
+    /* ===== MAP CONTROLS ===== */
+    .map-controls { display: flex; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+    .map-controls label { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; }
+
+    /* ===== LEGEND ===== */
+    .legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 12px; }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .legend-dot { width: 12px; height: 12px; border-radius: 50%; }
+
+    /* ===== MINI KPI GRID ===== */
+    .mini-kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .mini-kpi {
+      background: #f7f9fc;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+    .mini-kpi .val { font-size: 22px; font-weight: 800; }
+    .mini-kpi .lbl { font-size: 11px; color: #718096; margin-top: 3px; }
+
+    /* ===== RECO CARDS ===== */
+    .reco-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .reco-card {
+      border-radius: 10px;
+      padding: 18px;
+      border-left: 5px solid #ccc;
+    }
+    .reco-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+    .reco-card ul { padding-left: 18px; }
+    .reco-card li { margin-bottom: 6px; font-size: 13px; line-height: 1.5; color: #2d3748; }
+    .reco-urgent   { background: #fff5f5; border-color: #e53e3e; } .reco-urgent h4 { color: #c53030; }
+    .reco-infra    { background: #ebf8ff; border-color: #3182ce; } .reco-infra h4  { color: #2b6cb0; }
+    .reco-agr      { background: #f0fff4; border-color: #38a169; } .reco-agr h4    { color: #276749; }
+    .reco-social   { background: #fffff0; border-color: #d69e2e; } .reco-social h4 { color: #b7791f; }
+    .reco-securite { background: #faf5ff; border-color: #805ad5; } .reco-securite h4 { color: #553c9a; }
+    .reco-data     { background: #f7f9fc; border-color: #4a5568; } .reco-data h4   { color: #2d3748; }
+
+    /* ===== WORDCLOUD SIMULÉ ===== */
+    .wordcloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+      min-height: 160px;
+    }
+    .wc-word {
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-weight: 600;
+      cursor: default;
+      white-space: nowrap;
+    }
+
+    /* ===== STAT BADGE ===== */
+    .stat-badge {
+      display: inline-block;
+      background: #edf2f7;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #2d3748;
+      margin: 2px 4px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1a2e4a;
+      color: #94aec8;
+      text-align: center;
+      padding: 14px;
+      font-size: 12px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+      .resume-body { grid-template-columns: 1fr; }
+      .resume-kpis { border-left: none; border-top: 1px solid #e2e8f0; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .reco-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .mini-kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      main { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div>
+    <h1>&#127968; Dashboard ANRAC &mdash; Villages de Retour en Casamance</h1>
+    <p>Matrice d&apos;Actions R&eacute;gion Ziguinchor &bull; Suivi retour 2024&ndash;2026 &bull; Mis &agrave; jour : mars 2026</p>
+  </div>
+  <div class="header-badges">
+    <span class="badge-anrac">&#127758; Casamance &bull; S&eacute;n&eacute;gal</span>
+    <span class="badge-info">&#127968; 132 villages &bull; 3 d&eacute;partements</span>
+    <button class="badge-pdf" onclick="window.print()">&#128203; Rapport PDF</button>
+  </div>
+</header>
+
+<!-- ===== MAIN ===== -->
+<main>
+
+  <!-- R&eacute;sum&eacute; Ex&eacute;cutif -->
+  <div class="resume-card">
+    <div class="resume-header">
+      <span>&#128203; R&eacute;sum&eacute; ex&eacute;cutif</span>
+      <button onclick="toggleResume()">&#9650; R&eacute;duire</button>
+    </div>
+    <div class="resume-body" id="resume-body">
+      <div class="resume-text">
+        <p>Cette enqu&ecirc;te, conduite dans le cadre du suivi ANRAC, couvre <b>132 villages de retour</b> repr&eacute;sentant
+        <b>4&nbsp;108 m&eacute;nages r&eacute;install&eacute;s</b> dans trois d&eacute;partements de la r&eacute;gion de Ziguinchor apr&egrave;s des ann&eacute;es de d&eacute;placement
+        li&eacute; au conflit arm&eacute;. Les villages se r&eacute;partissent entre <b>Bignona (85 villages &ndash; 64&nbsp;%)</b>,
+        <b>Ziguinchor (34 villages &ndash; 26&nbsp;%)</b> et <b>Oussouye (13 villages &ndash; 10&nbsp;%)</b>.</p>
+        <br>
+        <p>La matrice d&apos;actions identifie <b>127 actions strat&eacute;giques</b> pour un budget total de <b>12,15 milliards FCFA</b>,
+        financ&eacute;es par plus de 20 sources dont les PTF, l&apos;&Eacute;tat du S&eacute;n&eacute;gal, l&apos;ANRAC/PUDC, la PUMA et des partenaires internationaux.
+        Le d&eacute;minage humanitaire concentre <b>4,98 Mds FCFA (41&nbsp;%)</b> et les infrastructures <b>5,45 Mds FCFA (45&nbsp;%)</b>.</p>
+        <br>
+        <p>En 2025, <b>6 villages</b> sont en cours de retour depuis la Guin&eacute;e-Bissau et la Gambie, avec des p&eacute;riodes de d&eacute;placement allant de 2 &agrave; 32 ans.
+        Les besoins les plus urgents portent sur la reconstruction des habitats, l&apos;acc&egrave;s &agrave; l&apos;eau potable,
+        la r&eacute;habilitation des pistes et l&apos;&eacute;lectrification rurale.</p>
+      </div>
+      <div class="resume-kpis">
+        <div class="rk"><div class="val">132</div><div class="lbl">Villages recens&eacute;s</div></div>
+        <div class="rk"><div class="val">4&nbsp;108</div><div class="lbl">M&eacute;nages retour</div></div>
+        <div class="rk"><div class="val">3</div><div class="lbl">D&eacute;partements</div></div>
+        <div class="rk"><div class="val">127</div><div class="lbl">Actions planifi&eacute;es</div></div>
+        <div class="rk"><div class="val">6</div><div class="lbl">Villages retour 2025</div></div>
+        <div class="rk"><div class="val">12,15B</div><div class="lbl">FCFA budget</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI Cards -->
+  <div class="kpi-grid">
+    <div class="kpi-card kpi-blue">
+      <div class="icon">&#127968;</div>
+      <div class="val">132</div>
+      <div class="lbl">Villages recens&eacute;s</div>
+    </div>
+    <div class="kpi-card kpi-teal">
+      <div class="icon">&#128106;</div>
+      <div class="val">4&nbsp;108</div>
+      <div class="lbl">M&eacute;nages de retour</div>
+    </div>
+    <div class="kpi-card kpi-green">
+      <div class="icon">&#128205;</div>
+      <div class="val">3</div>
+      <div class="lbl">D&eacute;partements</div>
+    </div>
+    <div class="kpi-card kpi-orange">
+      <div class="icon">&#128202;</div>
+      <div class="val">127</div>
+      <div class="lbl">Actions planifi&eacute;es</div>
+    </div>
+    <div class="kpi-card kpi-purple">
+      <div class="icon">&#128176;</div>
+      <div class="val">12,15B</div>
+      <div class="lbl">FCFA budget total</div>
+    </div>
+    <div class="kpi-card kpi-red">
+      <div class="icon">&#128338;</div>
+      <div class="val">6</div>
+      <div class="lbl">Villages retour 2025</div>
+    </div>
+  </div>
+
+  <!-- Onglets -->
+  <div class="tabs-bar">
+    <button class="tab-btn active"  onclick="showTab('geo',this)">&#128205; G&eacute;ographie &amp; Retour</button>
+    <button class="tab-btn"         onclick="showTab('demo',this)">&#128106; D&eacute;mographie</button>
+    <button class="tab-btn"         onclick="showTab('appui',this)">&#9997; Appui &amp; Soutien</button>
+    <button class="tab-btn"         onclick="showTab('eco',this)">&#127807; &Eacute;conomie &amp; Agriculture</button>
+    <button class="tab-btn"         onclick="showTab('vie',this)">&#127968; Conditions de vie</button>
+    <button class="tab-btn"         onclick="showTab('besoins',this)">&#128269; Besoins &amp; Satisfaction</button>
+    <button class="tab-btn"         onclick="showTab('carte',this)">&#127758; Carte</button>
+    <button class="tab-btn"         onclick="showTab('reco',this)">&#128161; Recommandations</button>
+  </div>
+
+  <!-- ===== TAB 1 : GEOGRAPHIE & RETOUR ===== -->
+  <div id="tab-geo" class="tab-content active">
+    <div class="grid-2">
+      <div class="card">
+        <h3>&#128202; R&eacute;partition des villages par d&eacute;partement</h3>
+        <div id="chart-dept-bar" style="height:280px;"></div>
+      </div>
+      <div class="card">
+        <h3>&#128202; &Eacute;volution des retours par ann&eacute;e</h3>
+        <div id="chart-retours-annee" style="height:280px;"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>&#128203; Top communes par nombre de villages recens&eacute;s</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Commune</th>
+              <th>D&eacute;partement</th>
+              <th>Nb villages</th>
+              <th>Nb m&eacute;nages</th>
+              <th>% villages</th>
+            </tr>
+          </thead>
+          <tbody id="table-communes"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 2 : DEMOGRAPHIE ===== -->
+  <div id="tab-demo" class="tab-content">
+    <div class="mini-kpi-grid">
+      <div class="mini-kpi"><div class="val" style="color:#8B5CF6;">132</div><div class="lbl">Villages recens&eacute;s</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#0694a2;">4&nbsp;108</div><div class="lbl">M&eacute;nages de retour</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#38a169;" id="nb-communes-kpi">-</div><div class="lbl">Communes</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#e8721c;">31</div><div class="lbl">M&eacute;nages moy./village</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>&#128202; Distribution des m&eacute;nages par d&eacute;partement</h3>
+        <div id="chart-menages-pie" style="height:300px;"></div>
+      </div>
+      <div class="card">
+        <h3>&#128202; Nombre de villages par commune (top 10)</h3>
+        <div id="chart-communes-bar" style="height:300px;"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>&#127968; Villages 2026 &mdash; Liste compl&egrave;te filtrable</h3>
+      <div class="filters">
+        <input type="text" id="search-2026" placeholder="Rechercher un village, commune..." oninput="filterTable2026()">
+        <select id="filter-dept-2026" onchange="filterTable2026()">
+          <option value="">Tous les d&eacute;partements</option>
+          <option value="BIGNONA">Bignona</option>
+          <option value="OUSSOUYE">Oussouye</option>
+          <option value="ZIGUINCHOR">Ziguinchor</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>D&eacute;partement</th><th>Commune</th><th>Village</th>
+              <th>Ann&eacute;e retour</th><th>M&eacute;nages</th><th>Besoins exprim&eacute;s</th>
+            </tr>
+          </thead>
+          <tbody id="table-villages-2026"></tbody>
+        </table>
+      </div>
+      <p style="font-size:11px;color:#718096;margin-top:8px;" id="count-2026"></p>
+    </div>
+  </div>
+
+  <!-- ===== TAB 3 : APPUI & SOUTIEN ===== -->
+  <div id="tab-appui" class="tab-content">
+    <div class="mini-kpi-grid">
+      <div class="mini-kpi"><div class="val" style="color:#3182ce;" id="kpi-actions-appui">-</div><div class="lbl">Actions de soutien</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#0694a2;" id="kpi-budget-dialogue">-</div><div class="lbl">Budget dialogue (Mds)</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#38a169;" id="kpi-sources-appui">-</div><div class="lbl">Sources financement</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#e8721c;" id="kpi-actions-deminage">-</div><div class="lbl">Actions d&eacute;minage</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>&#128202; Actions par source de financement</h3>
+        <div id="chart-financement" style="height:320px;"></div>
+      </div>
+      <div class="card">
+        <h3>&#128202; Budget par source de financement</h3>
+        <div id="chart-financement-pie" style="height:320px;"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>&#128203; Actions &mdash; Dialogue Communautaire &amp; Coh&eacute;sion sociale</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Titre de l&apos;action</th>
+              <th>Budget (FCFA)</th>
+              <th>Source</th>
+              <th>&Eacute;ch&eacute;ance</th>
+            </tr>
+          </thead>
+          <tbody id="table-actions-dialogue"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 4 : ECONOMIE & AGRICULTURE ===== -->
+  <div id="tab-eco" class="tab-content">
+    <div class="mini-kpi-grid">
+      <div class="mini-kpi"><div class="val" style="color:#276749;" id="kpi-budget-agr">-</div><div class="lbl">Budget AGR (M FCFA)</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#38a169;" id="kpi-budget-agri">-</div><div class="lbl">Budget Agriculture (M)</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#0694a2;" id="kpi-budget-elevage">-</div><div class="lbl">Budget &Eacute;levage (Mds)</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#e8721c;" id="kpi-nb-agr">-</div><div class="lbl">Actions &eacute;co.</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>&#128202; Actions Agriculture &amp; &Eacute;levage par sous-secteur</h3>
+        <div id="chart-agr-bar" style="height:300px;"></div>
+      </div>
+      <div class="card">
+        <h3>&#128202; Budget AGR &amp; Secteurs &eacute;conomiques</h3>
+        <div id="chart-agr-pie" style="height:300px;"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>&#128203; Actions &eacute;conomiques &mdash; AGR, Agriculture, &Eacute;levage</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Secteur</th><th>Sous-secteur</th>
+              <th>Titre de l&apos;action</th>
+              <th>Budget (FCFA)</th>
+              <th>Source</th>
+            </tr>
+          </thead>
+          <tbody id="table-actions-eco"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 5 : CONDITIONS DE VIE ===== -->
+  <div id="tab-vie" class="tab-content">
+    <div class="mini-kpi-grid">
+      <div class="mini-kpi"><div class="val" style="color:#3182ce;" id="kpi-budget-infra">-</div><div class="lbl">Budget infra (Mds)</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#0694a2;" id="kpi-nb-infra">-</div><div class="lbl">Actions infrastructures</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#38a169;" id="kpi-budget-edu">-</div><div class="lbl">Budget &eacute;ducation (M)</div></div>
+      <div class="mini-kpi"><div class="val" style="color:#e8721c;" id="kpi-budget-sante">-</div><div class="lbl">Budget sant&eacute; (Mds)</div></div>
+    </div>
+    <div class="card">
+      <h3>&#128202; Budget infrastructures par sous-secteur (horizontal)</h3>
+      <div id="chart-infra-horizontal" style="height:340px;"></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>&#128202; Nombre d&apos;actions par sous-secteur</h3>
+        <div id="chart-infra-count" style="height:280px;"></div>
+      </div>
+      <div class="card">
+        <h3>&#128202; R&eacute;partition du budget conditions de vie</h3>
+        <div id="chart-vie-pie" style="height:280px;"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>&#128203; Actions infrastructures &mdash; &Eacute;ducation, Sant&eacute;, Hydraulique, Transport, &Eacute;lectrification, Habitat</h3>
+      <div class="filters">
+        <select id="filter-ss-infra" onchange="filterTableInfra()">
+          <option value="">Tous les sous-secteurs</option>
+          <option value="Education">Education</option>
+          <option value="Sant">Sant&eacute;</option>
+          <option value="Hydraulique">Hydraulique</option>
+          <option value="Habitat">Habitat</option>
+          <option value="Transport">Transport</option>
+          <option value="Electrification">Electrification rurale</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sous-secteur</th>
+              <th>Titre de l&apos;action</th>
+              <th>Budget (FCFA)</th>
+              <th>Source</th>
+              <th>&Eacute;ch&eacute;ance</th>
+            </tr>
+          </thead>
+          <tbody id="table-actions-infra"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 6 : BESOINS & SATISFACTION ===== -->
+  <div id="tab-besoins" class="tab-content">
+    <div class="grid-2">
+      <div class="card">
+        <h3>&#128269; Besoins exprim&eacute;s &mdash; Villages 2026 (nuage de mots)</h3>
+        <div id="wordcloud-container" class="wordcloud"></div>
+      </div>
+      <div class="card">
+        <h3>&#128202; Top besoins par fr&eacute;quence</h3>
+        <div id="chart-besoins-bar" style="height:280px;"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>&#128338; Villages 2025 &mdash; Contraintes au retour</h3>
+      <div class="mini-kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px;">
+        <div class="mini-kpi"><div class="val" style="color:#e8721c;">6</div><div class="lbl">Villages en cours de retour</div></div>
+        <div class="mini-kpi"><div class="val" style="color:#0694a2;">194</div><div class="lbl">M&eacute;nages concern&eacute;s</div></div>
+        <div class="mini-kpi"><div class="val" style="color:#38a169;">3</div><div class="lbl">Pays d&apos;accueil (Gambie, Guin&eacute;e)</div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Commune</th><th>Village</th><th>Dur&eacute;e d&eacute;placement</th>
+              <th>Localit&eacute; d&apos;accueil</th><th>M&eacute;nages</th><th>Contraintes</th><th>Attentes</th>
+            </tr>
+          </thead>
+          <tbody id="table-villages-2025"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 7 : CARTE ===== -->
+  <div id="tab-carte" class="tab-content">
+    <div class="card" style="padding:16px;">
+      <h3>&#127758; Carte interactive &mdash; Villages de Retour en Casamance</h3>
+      <div class="map-controls">
+        <label><input type="checkbox" id="toggle-casamance" checked onchange="toggleCasamanceLayer(this.checked)"> R&eacute;gions Casamance</label>
+        <label><input type="checkbox" id="toggle-2026" checked onchange="toggleVillages2026Layer(this.checked)"> <span style="color:#8B5CF6;font-weight:600;">Villages retour 2026 (132)</span></label>
+        <label><input type="checkbox" id="toggle-2025" checked onchange="toggleVillages2025Layer(this.checked)"> <span style="color:#e8721c;font-weight:600;">Villages retour 2025 (6)</span></label>
+        <label><input type="checkbox" id="toggle-actions" checked onchange="toggleActionsLayer(this.checked)"> <span style="color:#3182ce;font-weight:600;">Actions (carte de base)</span></label>
+      </div>
+      <div id="map-container"></div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#EF4444;"></div> D&eacute;minage</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#3B82F6;"></div> S&eacute;curit&eacute;</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#10B981;"></div> Infrastructure</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#F59E0B;"></div> Socio&eacute;conomique</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#8B5CF6;"></div> Villages retour 2026</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#e8721c;"></div> Villages retour 2025</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TAB 8 : RECOMMANDATIONS ===== -->
+  <div id="tab-reco" class="tab-content">
+    <div class="card" style="margin-bottom:20px;">
+      <h3>&#128161; Recommandations strat&eacute;giques &mdash; bas&eacute;es sur les donn&eacute;es</h3>
+      <p style="color:#718096;font-size:13px;margin-top:-8px;margin-bottom:16px;">Analyse fond&eacute;e sur 127 actions, 132 villages et 4&nbsp;108 m&eacute;nages recens&eacute;s.</p>
+      <div class="reco-grid">
+
+        <div class="reco-card reco-urgent">
+          <h4>&#9888; Priorit&eacute;s urgentes &mdash; Villages 2025</h4>
+          <ul>
+            <li>Acc&eacute;l&eacute;rer le retour des <b>6 villages</b> encore d&eacute;plac&eacute;s en Gambie et Guin&eacute;e-Bissau, certains depuis plus de <b>32 ans</b></li>
+            <li>Fournir des <b>vivres de soudure</b> en attendant la r&eacute;installation effective</li>
+            <li>S&eacute;curiser les p&eacute;rim&egrave;tres via le d&eacute;minage avant toute installation permanente</li>
+            <li>Garantir la <b>couverture r&eacute;seau mobile</b> pour les zones frontali&egrave;res isol&eacute;es</li>
+          </ul>
+        </div>
+
+        <div class="reco-card reco-infra">
+          <h4>&#127968; Infrastructures &mdash; Budget 5,45 Mds FCFA</h4>
+          <ul>
+            <li>Prioriser les <b>pistes de d&eacute;senclavement</b> : besoin exprim&eacute; dans 71 villages sur 132</li>
+            <li>Multiplier les <b>forages et points d&apos;eau</b> : cit&eacute;s dans plus de 34 villages</li>
+            <li>D&eacute;bloquer le budget <b>&eacute;lectrification rurale</b> (320 M FCFA planifi&eacute;s) identifi&eacute; dans 67 villages</li>
+            <li>Assurer la <b>construction/r&eacute;habilitation de 69 maisons</b> pour groupes vuln&eacute;rables</li>
+          </ul>
+        </div>
+
+        <div class="reco-card reco-agr">
+          <h4>&#127807; &Eacute;conomie &amp; Agriculture &mdash; AGR 150 M FCFA</h4>
+          <ul>
+            <li>Renforcer le budget AGR (seulement <b>1,2&nbsp;% du total</b>) malgr&eacute; une forte demande en mat&eacute;riel agricole</li>
+            <li>D&eacute;velopper les filières <b>&eacute;levage et agriculture vivrière</b> pour l&apos;autonomisation des rapatri&eacute;s</li>
+            <li>Acc&eacute;l&eacute;rer la mise en &oelig;uvre de l&apos;AGROPOLE SUD pour les communes concern&eacute;es</li>
+            <li>Appuyer les <b>groupements de femmes</b> en activit&eacute;s g&eacute;n&eacute;ratrices de revenus</li>
+          </ul>
+        </div>
+
+        <div class="reco-card reco-social">
+          <h4>&#128101; Coh&eacute;sion sociale &mdash; Budget 1,57 Mds FCFA</h4>
+          <ul>
+            <li>Consolider les <b>cellules d&apos;alerte et de pr&eacute;vention des conflits</b> dans les 6 communes concern&eacute;es</li>
+            <li>Intensifier les <b>activit&eacute;s de r&eacute;conciliation communautaire</b> avant et apr&egrave;s le retour</li>
+            <li>Soutenir les <b>manifestations culturelles et sportives</b> pour renforcer le vivre-ensemble</li>
+            <li>&Eacute;tendre le dialogue aux villages limitrophes non encore recens&eacute;s</li>
+          </ul>
+        </div>
+
+        <div class="reco-card reco-securite">
+          <h4>&#9876; S&eacute;curit&eacute; &amp; D&eacute;minage &mdash; Budget 4,98 Mds FCFA</h4>
+          <ul>
+            <li>Acc&eacute;l&eacute;rer la <b>remise &agrave; disposition des terres</b> d&eacute;min&eacute;es dans les 108 villages suspects</li>
+            <li>Renforcer l&apos;<b>&eacute;ducation au risque mines</b> pour les populations de retour</li>
+            <li>Assurer le suivi des <b>victimes d&apos;engins explosifs</b> et l&apos;assistance m&eacute;dicale sp&eacute;cialis&eacute;e</li>
+            <li>Maintenir le <b>plaidoyer international</b> pour le financement PTF du d&eacute;minage (3,97 Mds)</li>
+          </ul>
+        </div>
+
+        <div class="reco-card reco-data">
+          <h4>&#128202; Suivi &amp; Donn&eacute;es</h4>
+          <ul>
+            <li>Standardiser la collecte des <b>coordonn&eacute;es GPS</b> pour tous les villages (certains manquants)</li>
+            <li>Mettre &agrave; jour annuellement les <b>effectifs m&eacute;nages</b> pour affiner le ciblage</li>
+            <li>D&eacute;velopper des <b>indicateurs de satisfaction</b> post-retour pour mesurer l&apos;impact</li>
+            <li>Centraliser la matrice d&apos;actions dans un <b>syst&egrave;me de suivi-&eacute;valuation</b> partag&eacute;</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>&#128202; Matrice d&apos;actions &mdash; R&eacute;partition par axe strat&eacute;gique</h3>
+        <div id="chart-axes" style="height:300px;"></div>
+      </div>
+      <div class="card">
+        <h3>&#128202; Matrice d&apos;actions &mdash; R&eacute;partition par secteur</h3>
+        <div id="chart-secteurs" style="height:300px;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>&#128203; Toutes les actions &mdash; Matrice compl&egrave;te</h3>
+      <div class="table-wrap" style="max-height:400px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Secteur</th><th>Sous-secteur</th><th>Titre de l&apos;action</th>
+              <th>Budget (FCFA)</th><th>Source</th><th>&Eacute;ch&eacute;ance</th>
+            </tr>
+          </thead>
+          <tbody id="actions-table"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Dashboard ANRAC &mdash; Villages de Retour en Casamance &bull; Matrice d&apos;Actions R&eacute;gion Ziguinchor &bull; Mars 2026
+</footer>
+
+<!-- El&eacute;ments cach&eacute;s pour compat dashboard.js (IDs requis) -->
+<span id="total-actions" style="display:none;"></span>
+<span id="total-budget" style="display:none;"></span>
+<span id="avg-budget" style="display:none;"></span>
+<span id="sources-count" style="display:none;"></span>
+
+<!-- Scripts charg&eacute;s dans l&apos;ordre -->
+<script src="dashboard.js"></script>
+<script src="map.js"></script>
+<script src="data_villages.js"></script>
+<script src="matrice_data.js"></script>
+<script src="villages.js"></script>
+
+<script>
+  // ===== TABS =====
+  var ALL_CHART_IDS = [
+    'chart-dept-bar','chart-retours-annee','chart-menages-pie','chart-communes-bar',
+    'chart-financement','chart-financement-pie',
+    'chart-agr-bar','chart-agr-pie',
+    'chart-infra-horizontal','chart-infra-count','chart-vie-pie',
+    'chart-besoins-bar','chart-axes','chart-secteurs'
+  ];
+
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(function(el) { el.classList.remove('active'); });
+    document.querySelectorAll('.tab-btn').forEach(function(el) { el.classList.remove('active'); });
+    document.getElementById('tab-' + id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    setTimeout(function() {
+      if (typeof Plotly !== 'undefined') {
+        ALL_CHART_IDS.forEach(function(cid) {
+          var el = document.getElementById(cid);
+          if (el && el.data) Plotly.Plots.resize(el);
+        });
+      }
+      if (typeof map !== 'undefined' && map) map.invalidateSize();
+    }, 60);
+  }
+
+  // ===== RESUME TOGGLE =====
+  var resumeOpen = true;
+  function toggleResume() {
+    resumeOpen = !resumeOpen;
+    document.getElementById('resume-body').style.display = resumeOpen ? '' : 'none';
+    document.querySelector('.resume-header button').textContent = resumeOpen ? '\u25b2 R\u00e9duire' : '\u25bc D\u00e9velopper';
+  }
+</script>
+
+</body>
+</html>

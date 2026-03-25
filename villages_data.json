@@ -1,0 +1,150 @@
+[
+  {
+    "village": "Niaguis",
+    "nombre_actions": 1,
+    "budget_total": 748842540,
+    "sources": [
+      "PTF"
+    ],
+    "actions": [
+      "Remise à disposition des terres conformément aux normes"
+    ]
+  },
+  {
+    "village": "tre pollu",
+    "nombre_actions": 1,
+    "budget_total": 748842540,
+    "sources": [
+      "PTF"
+    ],
+    "actions": [
+      "Remise à disposition des terres conformément aux normes"
+    ]
+  },
+  {
+    "village": "Boutoupa Camaracounda",
+    "nombre_actions": 1,
+    "budget_total": 748842540,
+    "sources": [
+      "PTF"
+    ],
+    "actions": [
+      "Remise à disposition des terres conformément aux normes"
+    ]
+  },
+  {
+    "village": "Sindian",
+    "nombre_actions": 1,
+    "budget_total": 748842540,
+    "sources": [
+      "PTF"
+    ],
+    "actions": [
+      "Remise à disposition des terres conformément aux normes"
+    ]
+  },
+  {
+    "village": "Djibidione",
+    "nombre_actions": 1,
+    "budget_total": 748842540,
+    "sources": [
+      "PTF"
+    ],
+    "actions": [
+      "Remise à disposition des terres conformément aux normes"
+    ]
+  },
+  {
+    "village": "Nyassia",
+    "nombre_actions": 1,
+    "budget_total": 748842540,
+    "sources": [
+      "PTF"
+    ],
+    "actions": [
+      "Remise à disposition des terres conformément aux normes"
+    ]
+  },
+  {
+    "village": "Bignona",
+    "nombre_actions": 2,
+    "budget_total": 10125000,
+    "sources": [
+      "CNAMS"
+    ],
+    "actions": [
+      "Education au risque et plaidoyer contre l'utilisation des engins explosifs",
+      "Education au risque et plaidoyer contre l'utilisation des engins explosifs"
+    ]
+  },
+  {
+    "village": "Oussouye",
+    "nombre_actions": 2,
+    "budget_total": 10125000,
+    "sources": [
+      "CNAMS"
+    ],
+    "actions": [
+      "Education au risque et plaidoyer contre l'utilisation des engins explosifs",
+      "Education au risque et plaidoyer contre l'utilisation des engins explosifs"
+    ]
+  },
+  {
+    "village": "victimes directes pr",
+    "nombre_actions": 2,
+    "budget_total": 3750000,
+    "sources": [
+      "CNAMS"
+    ],
+    "actions": [
+      "Assistance aux victimes",
+      "Assistance aux victimes"
+    ]
+  },
+  {
+    "village": "ou psychologique",
+    "nombre_actions": 2,
+    "budget_total": 3750000,
+    "sources": [
+      "CNAMS"
+    ],
+    "actions": [
+      "Assistance aux victimes",
+      "Assistance aux victimes"
+    ]
+  },
+  {
+    "village": "CNAMS",
+    "nombre_actions": 2,
+    "budget_total": 632823850,
+    "sources": [
+      "Etat du Sénégal"
+    ],
+    "actions": [
+      "Renforcement de l’appui institutionnel et politique à la stratégie nationale\nd’action\nantimines",
+      "Renforcement de l’appui institutionnel et politique à la stratégie nationale\nd’action\nantimines"
+    ]
+  },
+  {
+    "village": "chir",
+    "nombre_actions": 1,
+    "budget_total": 3300000,
+    "sources": [
+      "Convention ANRAC/PUDC"
+    ],
+    "actions": [
+      "Accompagneme nt à la mise en place de 6\ncellules d’alerte de prévention des conflits et de mobilisation sociale"
+    ]
+  },
+  {
+    "village": "maisons sont couvertes",
+    "nombre_actions": 1,
+    "budget_total": 30000000,
+    "sources": [
+      "ANRAC/PUDC"
+    ],
+    "actions": [
+      "Appui ou\naccompagnemen t de la construction et/ou la\nréhabilitation des habitats des groupes rendus vulnérables par\nle conflit"
+    ]
+  }
+]

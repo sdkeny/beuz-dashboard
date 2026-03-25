@@ -1,0 +1,197 @@
+{
+  "total_actions": 14,
+  "total_budget": 1442201390,
+  "budget_moyen": 103014385,
+  "rep_financement": [
+    {
+      "Source": "AGROPOLE SUD/ANRAC",
+      "Nombre_Actions": 3,
+      "Budget_Total": 11000000,
+      "Budget_Pourcentage": 0.76
+    },
+    {
+      "Source": "ANRAC/PUDC",
+      "Nombre_Actions": 1,
+      "Budget_Total": 30000000,
+      "Budget_Pourcentage": 2.08
+    },
+    {
+      "Source": "CNAMS",
+      "Nombre_Actions": 4,
+      "Budget_Total": 13875000,
+      "Budget_Pourcentage": 0.96
+    },
+    {
+      "Source": "Convention ANRAC/PUDC",
+      "Nombre_Actions": 1,
+      "Budget_Total": 3300000,
+      "Budget_Pourcentage": 0.23
+    },
+    {
+      "Source": "Etat du Sénégal",
+      "Nombre_Actions": 2,
+      "Budget_Total": 632823850,
+      "Budget_Pourcentage": 43.88
+    },
+    {
+      "Source": "PTF",
+      "Nombre_Actions": 1,
+      "Budget_Total": 748842540,
+      "Budget_Pourcentage": 51.92
+    },
+    {
+      "Source": "PUDC/ANRAC",
+      "Nombre_Actions": 2,
+      "Budget_Total": 2360000,
+      "Budget_Pourcentage": 0.16
+    }
+  ],
+  "rep_axe": [
+    {
+      "Axe": "Axe :  Amélioration des conditions de sécurité et de mobilité",
+      "Nombre_Actions": 4,
+      "Budget_Total": 931517990,
+      "Budget_Pourcentage": 64.59
+    },
+    {
+      "Axe": "Axe : Amélioration des conditions de sécurité et de mobilité",
+      "Nombre_Actions": 3,
+      "Budget_Total": 464023400,
+      "Budget_Pourcentage": 32.17
+    },
+    {
+      "Axe": "Axes 2 : Amélioration des Conditions Socioéconomiques",
+      "Nombre_Actions": 7,
+      "Budget_Total": 46660000,
+      "Budget_Pourcentage": 3.24
+    }
+  ],
+  "rep_secteur": [
+    {
+      "Secteur": "Secteur : Dialogue Communautaire et Cohésion sociale",
+      "Nombre_Actions": 7,
+      "Budget_Total": 46660000,
+      "Budget_Pourcentage": 3.24
+    },
+    {
+      "Secteur": "Secteur : Déminage Humanitaire",
+      "Nombre_Actions": 7,
+      "Budget_Total": 1395541390,
+      "Budget_Pourcentage": 96.76
+    }
+  ],
+  "actions": [
+    {
+      "Numero_Action": 1,
+      "Intitule_Action": "Remise à disposition des terres conformément aux normes",
+      "Budget_Numerique": 748842540,
+      "Source_Financement": "PTF",
+      "Axe": "Axe :  Amélioration des conditions de sécurité et de mobilité",
+      "Secteur": "Secteur : Déminage Humanitaire"
+    },
+    {
+      "Numero_Action": 2,
+      "Intitule_Action": "Education au risque et plaidoyer contre l'utilisation des engins explosifs",
+      "Budget_Numerique": 10125000,
+      "Source_Financement": "CNAMS",
+      "Axe": "Axe :  Amélioration des conditions de sécurité et de mobilité",
+      "Secteur": "Secteur : Déminage Humanitaire"
+    },
+    {
+      "Numero_Action": 3,
+      "Intitule_Action": "Assistance aux victimes",
+      "Budget_Numerique": 3750000,
+      "Source_Financement": "CNAMS",
+      "Axe": "Axe :  Amélioration des conditions de sécurité et de mobilité",
+      "Secteur": "Secteur : Déminage Humanitaire"
+    },
+    {
+      "Numero_Action": 4,
+      "Intitule_Action": "Renforcement de l’appui institutionnel et politique à la stratégie nationale\nd’action\nantimines",
+      "Budget_Numerique": 168800450,
+      "Source_Financement": "Etat du Sénégal",
+      "Axe": "Axe :  Amélioration des conditions de sécurité et de mobilité",
+      "Secteur": "Secteur : Déminage Humanitaire"
+    },
+    {
+      "Numero_Action": 1,
+      "Intitule_Action": "Accompagneme nt à la mise en place de 6\ncellules d’alerte de prévention des conflits et de mobilisation sociale",
+      "Budget_Numerique": 3300000,
+      "Source_Financement": "Convention ANRAC/PUDC",
+      "Axe": "Axes 2 : Amélioration des Conditions Socioéconomiques",
+      "Secteur": "Secteur : Dialogue Communautaire et Cohésion sociale"
+    },
+    {
+      "Numero_Action": 2,
+      "Intitule_Action": "Mise en place de cellules communales d’alerte et de prévention de conflits et de gestion des\nressources naturelles",
+      "Budget_Numerique": 6000000,
+      "Source_Financement": "AGROPOLE SUD/ANRAC",
+      "Axe": "Axes 2 : Amélioration des Conditions Socioéconomiques",
+      "Secteur": "Secteur : Dialogue Communautaire et Cohésion sociale"
+    },
+    {
+      "Numero_Action": 3,
+      "Intitule_Action": "Mise en réseau les structures et le\nDisponiblesitif d’apprentissage entre pairs",
+      "Budget_Numerique": 1000000,
+      "Source_Financement": "AGROPOLE SUD/ANRAC",
+      "Axe": "Axes 2 : Amélioration des Conditions Socioéconomiques",
+      "Secteur": "Secteur : Dialogue Communautaire et Cohésion sociale"
+    },
+    {
+      "Numero_Action": 4,
+      "Intitule_Action": "Appui ou\naccompagnemen t de la construction et/ou la\nréhabilitation des habitats des groupes rendus vulnérables par\nle conflit",
+      "Budget_Numerique": 30000000,
+      "Source_Financement": "ANRAC/PUDC",
+      "Axe": "Axes 2 : Amélioration des Conditions Socioéconomiques",
+      "Secteur": "Secteur : Dialogue Communautaire et Cohésion sociale"
+    },
+    {
+      "Numero_Action": 5,
+      "Intitule_Action": "Organisation des Activités de réconciliation en direction des communautés (conflits transfrontaliers, conflits communautaires\n, agropastoraux, etc.)",
+      "Budget_Numerique": 1180000,
+      "Source_Financement": "PUDC/ANRAC",
+      "Axe": "Axes 2 : Amélioration des Conditions Socioéconomiques",
+      "Secteur": "Secteur : Dialogue Communautaire et Cohésion sociale"
+    },
+    {
+      "Numero_Action": 6,
+      "Intitule_Action": "Promotion du dialogue, du pardon et de la réconciliation",
+      "Budget_Numerique": 1180000,
+      "Source_Financement": "PUDC/ANRAC",
+      "Axe": "Axes 2 : Amélioration des Conditions Socioéconomiques",
+      "Secteur": "Secteur : Dialogue Communautaire et Cohésion sociale"
+    },
+    {
+      "Numero_Action": 7,
+      "Intitule_Action": "Renforcement du dialogue communautaire",
+      "Budget_Numerique": 4000000,
+      "Source_Financement": "AGROPOLE SUD/ANRAC",
+      "Axe": "Axes 2 : Amélioration des Conditions Socioéconomiques",
+      "Secteur": "Secteur : Dialogue Communautaire et Cohésion sociale"
+    },
+    {
+      "Numero_Action": 2,
+      "Intitule_Action": "Education au risque et plaidoyer contre l'utilisation des engins explosifs",
+      "Budget_Numerique": 0,
+      "Source_Financement": "CNAMS",
+      "Axe": "Axe : Amélioration des conditions de sécurité et de mobilité",
+      "Secteur": "Secteur : Déminage Humanitaire"
+    },
+    {
+      "Numero_Action": 3,
+      "Intitule_Action": "Assistance aux victimes",
+      "Budget_Numerique": 0,
+      "Source_Financement": "CNAMS",
+      "Axe": "Axe : Amélioration des conditions de sécurité et de mobilité",
+      "Secteur": "Secteur : Déminage Humanitaire"
+    },
+    {
+      "Numero_Action": 4,
+      "Intitule_Action": "Renforcement de l’appui institutionnel et politique à la stratégie nationale\nd’action\nantimines",
+      "Budget_Numerique": 464023400,
+      "Source_Financement": "Etat du Sénégal",
+      "Axe": "Axe : Amélioration des conditions de sécurité et de mobilité",
+      "Secteur": "Secteur : Déminage Humanitaire"
+    }
+  ]
+}

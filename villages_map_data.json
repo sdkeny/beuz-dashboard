@@ -1,0 +1,370 @@
+[
+  {
+    "nom": "Ziguinchor",
+    "latitude": 12.5833,
+    "longitude": -16.2667,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Bignona",
+    "latitude": 12.8167,
+    "longitude": -16.2333,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Oussouye",
+    "latitude": 12.4833,
+    "longitude": -16.5333,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Niaguis",
+    "latitude": 12.6167,
+    "longitude": -16.3167,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Sindian",
+    "latitude": 12.7,
+    "longitude": -16.15,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Djibidione",
+    "latitude": 12.65,
+    "longitude": -16.2,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Nyassia",
+    "latitude": 12.5333,
+    "longitude": -16.4167,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Boutoupa",
+    "latitude": 12.75,
+    "longitude": -16.1833,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Camaracounda",
+    "latitude": 12.6833,
+    "longitude": -16.2167,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Santhiaba",
+    "latitude": 12.6167,
+    "longitude": -16.2833,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Manjacque",
+    "latitude": 12.6667,
+    "longitude": -16.25,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Oulampane",
+    "latitude": 12.7333,
+    "longitude": -16.1667,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Suelle",
+    "latitude": 12.5833,
+    "longitude": -16.35,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Toubacouta",
+    "latitude": 12.7833,
+    "longitude": -16.1167,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Kaguitte",
+    "latitude": 12.8,
+    "longitude": -16.1,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Boffa Bayotte",
+    "latitude": 12.5667,
+    "longitude": -16.4333,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Yabone",
+    "latitude": 12.85,
+    "longitude": -16.05,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Koumpentoum",
+    "latitude": 12.85,
+    "longitude": -16.05,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Bindialoum",
+    "latitude": 12.7,
+    "longitude": -16.1833,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Néma Djinaré",
+    "latitude": 12.7667,
+    "longitude": -16.1333,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Balla Ougonor",
+    "latitude": 12.7333,
+    "longitude": -16.1667,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Tambouille",
+    "latitude": 12.7167,
+    "longitude": -16.1833,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Woniack",
+    "latitude": 12.6,
+    "longitude": -16.3667,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Youtou Kagar",
+    "latitude": 12.8333,
+    "longitude": -16.0667,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Djirack",
+    "latitude": 12.6167,
+    "longitude": -16.3333,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Laty",
+    "latitude": 12.6667,
+    "longitude": -16.2333,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Boutoupa",
+    "latitude": 12.75,
+    "longitude": -16.1833,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Borofa Baynouck",
+    "latitude": 12.5833,
+    "longitude": -16.4,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Daroul Khairy",
+    "latitude": 12.6333,
+    "longitude": -16.2667,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Bouyème",
+    "latitude": 12.7,
+    "longitude": -16.15,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Djibonker",
+    "latitude": 12.6833,
+    "longitude": -16.2167,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Mandina",
+    "latitude": 12.6667,
+    "longitude": -16.25,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Katouré",
+    "latitude": 12.7167,
+    "longitude": -16.1833,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Boffa",
+    "latitude": 12.5667,
+    "longitude": -16.4333,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Bagame",
+    "latitude": 12.75,
+    "longitude": -16.1833,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Bougnack",
+    "latitude": 12.7333,
+    "longitude": -16.2,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Kassou",
+    "latitude": 12.7667,
+    "longitude": -16.1667,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Djinéa",
+    "latitude": 12.7,
+    "longitude": -16.1833,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Djilacounda",
+    "latitude": 12.7167,
+    "longitude": -16.1833,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Kataba",
+    "latitude": 12.8,
+    "longitude": -16.1,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Loudia Ouolof",
+    "latitude": 12.7833,
+    "longitude": -16.1167,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Tenghory",
+    "latitude": 12.55,
+    "longitude": -16.45,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Etama",
+    "latitude": 12.6333,
+    "longitude": -16.2667,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Bandiale",
+    "latitude": 12.6167,
+    "longitude": -16.2833,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Essyl",
+    "latitude": 12.6,
+    "longitude": -16.3,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  },
+  {
+    "nom": "Séléky",
+    "latitude": 12.5833,
+    "longitude": -16.3333,
+    "budget": 1000000,
+    "actions": 1,
+    "source": "PTF"
+  }
+]

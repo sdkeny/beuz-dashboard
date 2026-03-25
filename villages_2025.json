@@ -1,0 +1,80 @@
+[
+  {
+    "region": "ZIGUINCHOR",
+    "commune": "DJIBIDIONE",
+    "village": "Djinéa Djillacounda",
+    "duree_deplacement": "02 ans",
+    "localite_accueil": "Oupeuth en Gambie",
+    "nb_menages": 28,
+    "contraintes": "-Incursions possibles d’éléments armés qui seraient basés en Gambie, sur la bande frontalière.",
+    "attentes": "Reconstruction des maisons, Installation d’un forage, Electrification du village, assurer la couverture réseau, appuyer en matériels agricoles, Accompagnement en vivres de soudure,  Construction d’une piste reliant Djibidione-Djinéa Djillacounda.",
+    "annee_dataset": 2025,
+    "latitude": 12.87,
+    "longitude": -15.75
+  },
+  {
+    "region": "ZIGUINCHOR",
+    "commune": "DJIBIDIONE",
+    "village": "Siwole",
+    "duree_deplacement": "18 ans",
+    "localite_accueil": "Djilanfary en Gambie",
+    "nb_menages": 25,
+    "contraintes": "Poste militaire ouvert",
+    "attentes": "Reconstruction des maisons, Installation d’un forage, Electrification du village, assurer la couverture réseau, appuyer en matériels agricoles, Accompagnement en vivres de soudure, Construction d’une piste reliant Diaboudior Frontière-Tambaff-Katinoro Kaeghor-Siwole",
+    "annee_dataset": 2025,
+    "latitude": 12.86,
+    "longitude": -15.76
+  },
+  {
+    "region": "ZIGUINCHOR",
+    "commune": "NYASSIA",
+    "village": "Badéme",
+    "duree_deplacement": "32 ans (1992)",
+    "localite_accueil": "-Guinée Bissau",
+    "nb_menages": 90,
+    "contraintes": "-Absence de points d’eau",
+    "attentes": "-Appui en matériels de construction",
+    "annee_dataset": 2025,
+    "latitude": 12.52,
+    "longitude": -16.42
+  },
+  {
+    "region": "ZIGUINCHOR",
+    "commune": "NYASSIA",
+    "village": "Kassou Sénégal",
+    "duree_deplacement": "29 ans (1995)",
+    "localite_accueil": "-Guinée Bissau",
+    "nb_menages": 18,
+    "contraintes": "-Absence de points d’eau",
+    "attentes": "-Dépollution des terres ; Appui en matériels de construction",
+    "annee_dataset": 2025,
+    "latitude": 12.53,
+    "longitude": -16.43
+  },
+  {
+    "region": "ZIGUINCHOR",
+    "commune": "ENAMPORE",
+    "village": "Djibonker Manjacque",
+    "duree_deplacement": "31 ans (1993)",
+    "localite_accueil": "-Guinée Bissau",
+    "nb_menages": 33,
+    "contraintes": "-Absence de piste de production-",
+    "attentes": "-Appui en matériels de construction -Création de piste de production ;",
+    "annee_dataset": 2025,
+    "latitude": 12.53,
+    "longitude": -16.25
+  },
+  {
+    "region": "ZIGUINCHOR",
+    "commune": "ADEANE",
+    "village": "Mondiolong(Agnack)",
+    "duree_deplacement": "2025",
+    "localite_accueil": "-Guinée Bissau",
+    "nb_menages": null,
+    "contraintes": "Absence d’infrastructures de base.",
+    "attentes": "-Appui en matériels d’allègement.",
+    "annee_dataset": 2025,
+    "latitude": 12.65,
+    "longitude": -16.07
+  }
+]
